@@ -68,8 +68,6 @@ export const profile = {
   roles: ['视觉内容', '活动策划', '现场导演'],
   location: '重庆 · 中国',
   email: '809404741@qq.com',
-  phone: '15923149062',
-  phoneFmt: '159 2314 9062',
   birth: '1995.02',
 }
 
@@ -101,7 +99,7 @@ export const about = {
   sectionEn: 'PROFILE',
   sectionCn: '个人经历',
   lead: '视觉内容统筹，导演出身。\n把模糊的需求，拆成能执行、能复用、能验收的画面。',
-  keywords: ['海外留学背景', '8年影像与视觉从业经验', '5年甲方经验', '2年活动策划与导演经验'],
+  keywords: ['海外留学背景', '8年影像与视觉从业经验', '5年甲方经验', '4年汽车行业经验'],
   paragraphs: [
     '导演出身，做过现场总导演、节目视效，也做品牌视觉的规范与统筹。早年在 BBC World Service 做新闻编辑，回国后从事品牌策划、活动策划、影视内容编导与现场导演工作。',
     '参与制作《明星大侦探》第七季、江小白品牌十周年、英雄联盟话筒联盟、CODM 城市巡回赛等综艺与品牌项目；',
@@ -126,7 +124,7 @@ export const about = {
     { year: '2013 — 2017', role: '综艺制作 · 本科', org: '四川传媒学院' },
     { year: '2017 — 2019', role: 'Filmmaking MA · 电影制作硕士', org: 'Kingston University London' },
   ],
-  contactLine: 'TEL 159 2314 9062　/　MAIL 809404741@qq.com　/　CQ · CHINA',
+  contactLine: 'MAIL 809404741@qq.com　/　CQ · CHINA',
 }
 
 export const work = {

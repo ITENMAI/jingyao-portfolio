@@ -30,10 +30,6 @@ export default function Contact() {
               <Icon name="mail" size={15} />
               {contact.emailLabel}
             </a>
-            <a className="chip" href={`tel:${profile.phone}`} data-cursor="hover">
-              <Icon name="phone" size={15} />
-              {profile.phoneFmt}
-            </a>
             <span className="chip">
               <Icon name="pin" size={15} />
               {profile.location}
