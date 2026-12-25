@@ -1,0 +1,69 @@
+/* 个人优势：三列两行卡片，线性图标在上 */
+.caps__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: clamp(28px, 3vw, 52px);
+}
+
+.caps__wrap {
+  height: 100%;
+}
+
+.caps__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: clamp(210px, 15.5vw, 250px);
+  padding: clamp(24px, 2.1vw, 34px);
+  transition: border-color 0.6s var(--ease), background-color 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+.caps__card:hover {
+  border-color: rgba(145, 211, 0, 0.28);
+  transform: translateY(-3px);
+}
+
+.caps__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--accent-light);
+}
+
+.caps__top em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--fg-mute);
+}
+
+.caps__card h3 {
+  margin-top: auto;
+  padding-top: 26px;
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--fg);
+}
+
+.caps__card p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--fg-dim);
+}
+
+@media (max-width: 1180px) {
+  .caps__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .caps__grid {
+    grid-template-columns: 1fr;
+  }
+}

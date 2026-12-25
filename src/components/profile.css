@@ -1,0 +1,337 @@
+/* 个人经历：左人物卡 / 右陈述卡，下方四格数据 + 履历细表
+   v3：去掉虚线圈与笔形图标，暗角调轻，联系方式改一行小字，履历公司名右对齐 */
+
+.profile__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+  margin-top: 34px;
+}
+
+.profile__card-wrap,
+.profile__info-wrap {
+}
+
+.profile__card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+
+.profile__frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 470px;
+  overflow: hidden;
+  background: #0b0c0f;
+}
+
+.profile__frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: grayscale(1) contrast(1.06) brightness(0.94);
+  transform: scale(1.01);
+  transition: transform 1.6s var(--ease), filter 1s var(--ease);
+}
+
+.profile__card:hover .profile__frame img {
+  transform: scale(1.04);
+  filter: grayscale(0.85) contrast(1.04) brightness(1);
+}
+
+/* 轻暗角：只在上下压一点，不再整片铜色压图 */
+.profile__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 11, 14, 0.22) 0%, rgba(10, 11, 14, 0) 30%, rgba(10, 11, 14, 0.62) 100%);
+}
+
+.profile__caption {
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  font-family: var(--font-compact);
+  font-size: clamp(26px, 2.2vw, 38px);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--fg);
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
+}
+
+.profile__info {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: clamp(26px, 3vw, 54px);
+}
+
+.profile__lead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: clamp(21px, 2vw, 34px);
+  font-weight: 700;
+  line-height: 1.36;
+  letter-spacing: -0.005em;
+  color: var(--fg);
+}
+
+.profile__lead span:last-child {
+  color: rgba(242, 239, 233, 0.86);
+}
+
+.profile__para {
+  font-size: 14px;
+  line-height: 2;
+  color: var(--fg-dim);
+  width: 100%;
+}
+
+.profile__keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 18px;
+}
+
+.profile__keywords li {
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  color: var(--fg-dim);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+.profile__contactline {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--fg-mute);
+}
+
+/* 通栏品牌 logo 墙 */
+.profile__stats {
+  display: flex;
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(16, 17, 20, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  padding: clamp(20px, 2vw, 30px);
+}
+
+.stat-wrap {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+
+.stat-wrap.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(22px, 2vw, 34px);
+}
+
+.stat--logos {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.stat strong {
+  display: flex;
+  align-items: flex-start;
+  font-family: var(--font-compact);
+  font-weight: 400;
+  font-size: clamp(46px, 4.2vw, 68px);
+  line-height: 0.9;
+  color: var(--fg);
+}
+
+.stat strong i {
+  font-style: normal;
+  font-size: 0.44em;
+  margin-top: 0.12em;
+  color: var(--accent);
+}
+
+.stat span {
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--fg-dim);
+}
+
+.stat--logos {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.stat__brands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: #f0eee7;
+}
+
+.brand--red {
+  background: #e6212a;
+}
+
+.brand img {
+  display: block;
+  height: 26px;
+  width: auto;
+}
+
+.stat__label {
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--fg-dim);
+}
+
+.profile__statsnote {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--fg-mute);
+  text-align: right;
+}
+
+/* 履历细表：年份 / 角色 / 公司名右对齐，整体套毛玻璃方框 */
+.profile__timeline {
+  margin-top: clamp(28px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(16, 17, 20, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  padding: 4px clamp(20px, 2vw, 30px);
+}
+
+.profile__row {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr) minmax(220px, 34%);
+  gap: 24px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.4s var(--ease), padding-left 0.4s var(--ease),
+    padding-right 0.4s var(--ease);
+}
+
+.profile__row:hover {
+  background: rgba(242, 239, 233, 0.025);
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.profile__year {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.profile__role {
+  font-size: 14px;
+  color: var(--fg);
+}
+
+.profile__org {
+  justify-self: end;
+  text-align: right;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--fg-dim);
+}
+
+/* 履历自上而下灰度递减：最上最亮，越往下越淡 */
+.profile__row {
+  opacity: var(--row-o, 1);
+}
+
+.profile__edu {
+  margin-bottom: 6px;
+}
+
+.profile__edu-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0 0 10px;
+}
+
+.profile__edu-title .mono {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+
+.profile__edu-title span:last-child {
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--fg-dim);
+}
+
+@media (max-width: 1180px) {
+  .profile__grid {
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  }
+  .profile__row {
+    grid-template-columns: 160px minmax(0, 1fr) minmax(160px, 36%);
+  }
+}
+
+@media (max-width: 600px) {
+  .profile__grid {
+    grid-template-columns: 1fr;
+  }
+  .profile__frame {
+    min-height: 380px;
+  }
+  .profile__row {
+    grid-template-columns: 140px minmax(0, 1fr);
+    row-gap: 6px;
+  }
+  .profile__org {
+    grid-column: 2;
+    justify-self: start;
+    text-align: left;
+  }
+  .profile__statsnote {
+    text-align: left;
+  }
+}

@@ -1,0 +1,99 @@
+/* 联系：整屏收尾，底部签名分置左右 */
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100svh;
+  padding: clamp(80px, 8.6vw, 128px) var(--pad-x) 30px;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+
+.contact__glow {
+  position: absolute;
+  left: 50%;
+  bottom: -22%;
+  width: 92%;
+  height: 70%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    46% 46% at 50% 50%,
+    rgba(145, 211, 0, 0.1) 0%,
+    rgba(145, 211, 0, 0.04) 42%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+.contact__inner {
+  position: relative;
+}
+
+.contact__body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 3.4vw, 52px);
+  margin-top: clamp(32px, 4.4vw, 72px);
+  max-width: 1080px;
+}
+
+.contact__lead p {
+  font-size: clamp(26px, 3.5vw, 56px);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.008em;
+  color: var(--fg);
+}
+
+.contact__lead-line {
+  display: block;
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact__mail {
+  height: 52px;
+  padding: 0 26px;
+  font-size: 14px;
+}
+
+.contact__actions .chip {
+  height: 52px;
+}
+
+.contact__foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(242, 239, 233, 0.14);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--fg-dim);
+  text-transform: uppercase;
+}
+
+.contact__foot-right {
+  text-align: right;
+  color: var(--fg-dim);
+}
+
+@media (max-width: 900px) {
+  .contact__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .contact__foot-right {
+    text-align: left;
+  }
+}
